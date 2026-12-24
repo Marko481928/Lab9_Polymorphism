@@ -5,14 +5,16 @@ public class Main
 {
     public static void main(String[] args)
     {
-        ProductService service = new ProductService();
-        service.addProduct(new Book("Java Programming", 45.00, "John Smith"));
-        service.addProduct(new Software("Video Editor", 80.00, "Annual"));
-        service.addProduct(new Product("Notebook", 10.00));
-        service.addProduct(new Electronics("Headphones", 100.00, 24));
-        service.addProduct(new Electronics("Wireless Charger", 25, 6));
+        ArrayList<Printable> items = new ArrayList<>();
+        items.add(new Book("Java Programming", 45.00, "John Smith"));
+        items.add(new Invoice("INV-1001", 75.0));
+        items.add(new Book("OOP Explained", 30.00, "Jane Murphy"));
+        items.add(new Customer("Alex Murphy", "alex@example.com"));
 
-        service.displayProducts();
-        System.out.printf("Total: %.2f%n", service.calculateTotal());
+        DisplayService service = new DisplayService();
+        service.displayAll(items);
+
+        Identifiable invoice = new Invoice("INV-1002", 150.0);
+        System.out.println(invoice.getId());
     }
 }

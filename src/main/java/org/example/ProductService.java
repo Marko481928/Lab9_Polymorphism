@@ -9,7 +9,6 @@ public class ProductService
     {
         products.add(product);
     }
-
     public void displayProducts()
     {
         for (Product product : products)

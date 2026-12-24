@@ -1,6 +1,6 @@
 package org.example;
 
-public class Book extends Product
+public class Book extends Product implements Printable
 {
     private String author;
 
@@ -24,5 +24,11 @@ public class Book extends Product
     public String toString()
     {
         return super.toString() + " | Author: " + author;
+    }
+
+    @Override
+    public String getDisplayText()
+    {
+        return toString() + " | Final price: " + calculatePrice();
     }
 }
