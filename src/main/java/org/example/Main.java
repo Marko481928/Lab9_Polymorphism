@@ -1,17 +1,20 @@
 package org.example;
+import java.util.ArrayList;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+public class Main
+{
+    public static void main(String[] args)
+    {
+        ArrayList<Printable> items = new ArrayList<>();
+        items.add(new Book("Java Programming", 45.00, "John Smith"));
+        items.add(new Invoice("INV-1001", 75.0));
+        items.add(new Book("OOP Explained", 30.00, "Jane Murphy"));
+        items.add(new Customer("Alex Murphy", "alex@example.com"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        DisplayService service = new DisplayService();
+        service.displayAll(items);
+
+        Identifiable invoice = new Invoice("INV-1002", 150.0);
+        System.out.println(invoice.getId());
     }
 }
